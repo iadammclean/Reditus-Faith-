@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reditus Faith</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="claude:search" content="A Catholic companion for daily study: today's place in the liturgical year with its season, colour and saint, a month calendar of feasts and memorials, a directory of saints, new saints and American causes with original emblems and a patron finder, the full Douay-Rheims Bible with chapter summaries, footnotes, passage lookup, word search and a Bible in a Year reading plan with progress tracking, a library of the early Church Fathers with short excerpts and links to full public-domain texts, and a topic and paragraph lookup for the Catechism with a Catechism in a Year plan. Black and white with the colour of the liturgical season, a Celtic knot emblem and custom lettering, like a breviary or missal app.">
+<meta name="claude:search" content="A Catholic companion for daily study: today's place in the liturgical year with its season, colour and saint, a month calendar of feasts and memorials, a directory of saints, new saints and American causes with original emblems and a patron finder, the full Douay-Rheims Bible with chapter summaries, footnotes, passage lookup, word search and a Bible in a Year reading plan with progress tracking, a library of the early Church Fathers with short excerpts and links to full public-domain texts, and a topic and paragraph lookup for the Catechism with a Catechism in a Year plan, and the full Roman Catechism of the Council of Trent to read in the app. Black and white with the colour of the liturgical season, a Celtic knot emblem and custom lettering, like a breviary or missal app.">
 <script>try{var t=localStorage.getItem('reditus.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
@@ -172,7 +172,7 @@ blockquote{margin:12px 0;font:italic 21px/1.45 "EB Garamond",Georgia,serif}
 .res mark{background:light-dark(#fde3a7,#5a4310);color:inherit;border-radius:2px}
 .load{color:var(--mut);padding:20px 0}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;margin:4px 0 18px;background:var(--panel)}
-.seg button{min-height:40px;padding:0 16px;border:0;border-radius:8px;background:none;font-weight:600;cursor:pointer;color:var(--mut)}
+.seg button{min-height:40px;padding:0 14px;white-space:nowrap;border:0;border-radius:8px;background:none;font-weight:600;cursor:pointer;color:var(--mut)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .pcard{border-top:3px solid var(--ink);padding-top:14px;margin-bottom:26px;max-width:760px}
 .pcard h2{font-size:clamp(26px,4vw,36px);margin-bottom:8px}
@@ -200,6 +200,13 @@ blockquote{margin:12px 0;font:italic 21px/1.45 "EB Garamond",Georgia,serif}
 .prow2 a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
 .prow2.today{background:var(--panel);border-radius:8px;padding-inline:6px}
 .pset{margin:26px 0 10px;max-width:760px}
+.rcday{margin-top:20px;border-top:1px solid var(--line);padding-top:4px}
+.rch{font-weight:600;color:var(--mut);font-size:13px;margin:14px 0 4px}
+.rcs{font:400 20px Reditus,"Barlow Condensed",sans-serif;margin:14px 0 6px}
+.rclist{display:grid;gap:4px;max-height:60vh;overflow:auto}
+.rclist button{text-align:left;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 2px;cursor:pointer;font-size:15px}
+.rclist button[aria-current=true]{color:var(--redt);font-weight:600}
+.rcintro{max-width:62ch;margin:0 0 12px}
 .bdet{margin:0 0 18px}.bdet summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 .bdet summary::-webkit-details-marker{display:none}.bdet summary span:first-child{font:400 20px Reditus,sans-serif}.chg{color:var(--redt);font-weight:600;font-size:14px;text-align:right}
 .bdet[open] summary{margin-bottom:16px}
@@ -377,8 +384,8 @@ blockquote{margin:12px 0;font:italic 21px/1.45 "EB Garamond",Georgia,serif}
 </style>
 <section id="v-catechism" class="view" hidden>
  <div class="wrap">
-  <div class="vhead"><h1>Catechism</h1><p>Find a topic, jump to a paragraph, or read the whole Catechism in a year. Its text is copyrighted, so each link opens the official text online.</p></div>
-  <div class="seg" role="group" aria-label="Catechism view"><button type="button" data-cm="look" aria-pressed="true">Look up</button><button type="button" data-cm="plan" aria-pressed="false">Catechism in a Year</button></div>
+  <div class="vhead"><h1>Catechism</h1><p>Look up the Catechism of the Catholic Church, read it through in a year, or read the Roman Catechism right here in the app. Today's Catechism is copyrighted, so its links open the official text online.</p></div>
+  <div class="seg" role="group" aria-label="Catechism view"><button type="button" data-cm="look" aria-pressed="true">Look up</button><button type="button" data-cm="plan" aria-pressed="false">In a Year</button><button type="button" data-cm="rc" aria-pressed="false">Roman Catechism</button></div>
   <div id="clook">
   <form class="cform" id="cform">
    <div><label for="cq">Search topics</label><input id="cq" type="search" placeholder="Try baptism, Trinity, purgatory" autocomplete="off"></div>
@@ -386,6 +393,12 @@ blockquote{margin:12px 0;font:italic 21px/1.45 "EB Garamond",Georgia,serif}
   </form>
   <ul class="topics" id="topics"></ul>
   <p class="note">Paragraph links open the Catechism hosted by St. Charles Borromeo parish; the full official text is also on <a href="https://www.vatican.va/archive/ENG0015/_INDEX.HTM">vatican.va</a>.</p>
+  </div>
+  <div id="crc" hidden>
+   <p class="src rcintro">The Catechism of the Council of Trent (1566), the Church's official catechism for 400 years and the model for today's Catechism, in the 1923 McHugh and Callan translation. Public domain.</p>
+   <div class="filters" id="rcParts" role="group" aria-label="Parts"></div>
+   <details class="bdet" id="rcDet"><summary><span id="rcCur">Choose a section</span><span class="chg">Change section</span></summary><div class="rclist" id="rcArts"></div></details>
+   <article class="reader" id="rcRead"><p class="load">Loading the Roman Catechism…</p></article>
   </div>
   <div id="cplan" hidden>
    <div id="cpstart" class="pcard">
@@ -1052,30 +1065,55 @@ const sdate=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
 const defStart=()=>{const t=tday();return t.getMonth()===11&&t.getDate()>=10?(t.getFullYear()+1)+'-01-01':iso(t)};
 const firstUnread=()=>{for(let i=1;i<=DAYS;i++)if(!P.done.includes(i))return i;return DAYS};
 const SYNC='Progress is saved to your Claude account, so it follows you to any device.';
+/* Roman Catechism (Trent, 1566), public domain */
+let RC=null,rcP=null;
+const loadRC=()=>rcP||(rcP=fetch('roman-catechism.json').then(r=>r.json()).then(j=>RC=j).catch(()=>{rcP=null;return null}));
+const PN=n=>['','Part One','Part Two','Part Three','Part Four'][n]+': '+(RC?RC.parts[n-1]:'');
+const artEnd=(pi,ai)=>{const A=RC.arts[pi];if(ai+1<A.length)return A[ai+1][1]-1;if(pi+1<RC.arts.length)return RC.arts[pi+1][0][1]-1;return RC.paras.length-1};
+const artOf=j=>{for(let pi=RC.arts.length-1;pi>=0;pi--){const A=RC.arts[pi];for(let ai=A.length-1;ai>=0;ai--)if(A[ai][1]<=j)return[pi,ai]}return[0,0]};
+function rcHTML(a,b){let h='',last=-1;for(let j=a;j<=b;j++){const[hi,t]=RC.paras[j];if(hi!==last){const[pn,at,st]=RC.heads[hi],pr=last>=0?RC.heads[last]:null;
+  if(!pr||pr[0]!==pn||pr[1]!==at)h+=`<p class="rch">${esc(PN(pn))} · ${esc(at)}</p>`;if(st&&st!==at)h+=`<h4 class="rcs">${esc(st)}</h4>`;last=hi}h+=`<p>${esc(t)}</p>`}return h}
+let rcAt={p:0,a:0};try{const x=JSON.parse(localStorage.getItem('reditus.faith.rc'));if(x&&x.p>=0&&x.p<4&&x.a>=0)rcAt=x}catch(e){}
+function renderRC(scroll){if(!RC){loadRC().then(j=>{if(j)renderRC()});return}
+ if(rcAt.a>=RC.arts[rcAt.p].length)rcAt.a=0;
+ const{p:pi,a:ai}=rcAt,A=RC.arts[pi];try{localStorage.setItem('reditus.faith.rc',JSON.stringify(rcAt))}catch(e){}
+ $('rcParts').innerHTML=RC.parts.map((t,i)=>`<button type="button" data-rp="${i}" aria-pressed="${i===pi}">${esc(t)}</button>`).join('');
+ $('rcArts').innerHTML=A.map(([t],i)=>`<button type="button" data-ra="${i}" aria-current="${i===ai}">${esc(t)}</button>`).join('');
+ $('rcCur').textContent=A[ai][0];
+ const first=pi===0&&ai===0,lastA=pi===3&&ai===A.length-1;
+ $('rcRead').innerHTML=`<p class="alt">${esc(PN(pi+1))}</p><h2>${esc(A[ai][0])}</h2><div class="vs">${rcHTML(A[ai][1],artEnd(pi,ai)).replace(/^<p class="rch">[^<]*<\/p>/,'')}</div><div class="cnav"><button type="button" id="rcPrev" ${first?'disabled':''}>‹ Previous</button><button type="button" id="rcNext" ${lastA?'disabled':''}>Next ›</button></div>`;
+ if(scroll)$('rcRead').scrollIntoView({block:'start'})}
+function rcStep(d){let{p:pi,a:ai}=rcAt;ai+=d;if(ai<0){if(pi===0)return;pi--;ai=RC.arts[pi].length-1}else if(ai>=RC.arts[pi].length){if(pi===3)return;pi++;ai=0}rcAt={p:pi,a:ai};renderRC(true)}
+$('crc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rp){rcAt={p:+b.dataset.rp,a:0};renderRC()}else if(b.dataset.ra){rcAt.a=+b.dataset.ra;$('rcDet').open=false;renderRC(true)}
+ else if(b.id==='rcPrev')rcStep(-1);else if(b.id==='rcNext')rcStep(1)});
+
 function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}
  if(ref){const v={start:P.start,done:P.done.slice()};q=q.then(()=>ref.set(v)).catch(()=>{$('cpsync').textContent='Couldn’t save to your account just now. Progress is kept on this device.'})}}
 function render(){
  const on=!!P.start;$('cpstart').hidden=on;$('cpmain').hidden=!on;
  if(!on){if(!$('cpdate').value)$('cpdate').value=defStart();return}
  if(!$('cpdate2').value)$('cpdate2').value=P.start;
+ if(!RC)loadRC().then(j=>{if(j&&!$('cplan').hidden)render()});
  const cd=cur(),n=P.done.length,ti=Math.min(Math.max(cd,1),DAYS);if(!view)view=ti;
  const behind=cd>=1?Math.max(0,Math.min(cd,DAYS)-P.done.filter(d=>d<=cd).length):0;
  $('cpday').textContent=cd<1?'Starts '+pd(P.start).toLocaleDateString(undefined,{month:'long',day:'numeric'}):cd>DAYS?(n>=DAYS?'You read the whole Catechism':'Plan finished: '+n+' of 365 days read'):'Day '+cd+' of 365';
  $('cpnote').textContent=n+(n===1?' day':' days')+' read'+(cd>=1&&cd<=DAYS?(behind?' · '+behind+' to catch up':' · right on track'):'');
  $('cpbar').style.width=(n/DAYS*100).toFixed(1)+'%';
  const[a,b]=rng(view),done=P.done.includes(view);
- $('cptoday').innerHTML=`<div class="phead"><button type="button" class="ib" id="cpprev" aria-label="Previous day" ${view<=1?'disabled':''}>‹</button><div style="text-align:center"><p class="kicker" style="margin:0">${view===cd?'Today':esc(dayOf(view).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}))}</p><h2 style="margin:0">Day ${view}</h2></div><button type="button" class="ib" id="cpnext" aria-label="Next day" ${view>=DAYS?'disabled':''}>›</button></div><p class="pk">${esc(inR(PARTS,a))}</p><a class="pref" href="${url(a)}" style="text-decoration:none;color:inherit">¶ ${a}–${b}<span>Read ›</span></a><p class="src" style="margin:8px 0 0">${esc(inR(TOP,a))}${inR(TOP,b)!==inR(TOP,a)?' · '+esc(inR(TOP,b)):''}. Opens at paragraph ${a}; continue through ${b}.</p><button type="button" class="pdone" id="cpdone" aria-pressed="${done}">${done?'✓ Day '+view+' read · tap to undo':'Mark Day '+view+' as read'}</button>${behind&&view===ti?`<p class="src" style="margin-top:10px">Behind a little? <button type="button" class="ib" id="cpfirst">Go to Day ${firstUnread()}</button></p>`:''}`;
+ $('cptoday').innerHTML=`<div class="phead"><button type="button" class="ib" id="cpprev" aria-label="Previous day" ${view<=1?'disabled':''}>‹</button><div style="text-align:center"><p class="kicker" style="margin:0">${view===cd?'Today':esc(dayOf(view).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}))}</p><h2 style="margin:0">Day ${view}</h2></div><button type="button" class="ib" id="cpnext" aria-label="Next day" ${view>=DAYS?'disabled':''}>›</button></div><p class="pk">${esc(inR(PARTS,a))}</p><a class="pref" href="${url(a)}" style="text-decoration:none;color:inherit">¶ ${a}–${b}<span>Read ›</span></a><p class="src" style="margin:8px 0 0">${esc(inR(TOP,a))}${inR(TOP,b)!==inR(TOP,a)?' · '+esc(inR(TOP,b)):''}. Opens at paragraph ${a}; continue through ${b}.</p><div class="rcday"><p class="pk">From the Roman Catechism (1566)</p>${RC?`<div class="vs">${rcHTML(RC.plan[view-1][0],RC.plan[view-1][1])}</div><button type="button" class="ib" data-rcopen="${RC.plan[view-1][0]}">Open in the Roman Catechism ›</button>`:'<p class="src">Loading…</p>'}</div><button type="button" class="pdone" id="cpdone" aria-pressed="${done}">${done?'✓ Day '+view+' read · tap to undo':'Mark Day '+view+' as read'}</button>${behind&&view===ti?`<p class="src" style="margin-top:10px">Behind a little? <button type="button" class="ib" id="cpfirst">Go to Day ${firstUnread()}</button></p>`:''}`;
  const months=[];for(let i=1;i<=DAYS;i+=30)months.push([i,Math.min(i+29,DAYS)]);
  const open=new Set([...document.querySelectorAll('#cpmonths details[open]')].map(d=>d.dataset.a));
  $('cpmonths').innerHTML=months.map(([x,y])=>{const c=P.done.filter(d=>d>=x&&d<=y).length;return`<details data-a="${x}" data-b="${y}"${open.has(String(x))?' open':''}><summary>Days ${x}–${y} <span>${esc(sdate(dayOf(x)))} to ${esc(sdate(dayOf(y)))} · ${c} of ${y-x+1} read</span></summary><div class="pdays"></div></details>`}).join('');
  document.querySelectorAll('#cpmonths details[open]').forEach(fill)}
-function fill(d){const x=+d.dataset.a,y=+d.dataset.b,cd=cur();let h='';
- for(let i=x;i<=y;i++){const[a,b]=rng(i);h+=`<div class="prow2${i===cd?' today':''}"><input type="checkbox" data-cday="${i}" aria-label="Day ${i} read" ${P.done.includes(i)?'checked':''}><div class="dd">Day ${i}<br>${esc(sdate(dayOf(i)))}</div><div><a href="${url(a)}">¶ ${a}–${b}</a> · ${esc(inR(TOP,a))}</div></div>`}
+function fill(d){if(!RC)loadRC().then(j=>{if(j&&d.open)fill(d)});const x=+d.dataset.a,y=+d.dataset.b,cd=cur();let h='';
+ for(let i=x;i<=y;i++){const[a,b]=rng(i);h+=`<div class="prow2${i===cd?' today':''}"><input type="checkbox" data-cday="${i}" aria-label="Day ${i} read" ${P.done.includes(i)?'checked':''}><div class="dd">Day ${i}<br>${esc(sdate(dayOf(i)))}</div><div><a href="${url(a)}">¶ ${a}–${b}</a> · ${esc(inR(TOP,a))}${RC?' · Roman Catechism: '+esc(RC.heads[RC.paras[RC.plan[i-1][0]][0]][1]):''}</div></div>`}
  d.querySelector('.pdays').innerHTML=h}
 function toggle(i,on){const s=new Set(P.done);on?s.add(i):s.delete(i);P.done=[...s].sort((a,b)=>a-b);save();render()}
-function mode(m){document.querySelectorAll('#v-catechism .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cm===m));$('clook').hidden=m!=='look';$('cplan').hidden=m!=='plan';try{localStorage.setItem('reditus.faith.cmode',m)}catch(e){}if(m==='plan')render()}
+function mode(m){document.querySelectorAll('#v-catechism .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cm===m));$('clook').hidden=m!=='look';$('cplan').hidden=m!=='plan';$('crc').hidden=m!=='rc';if(m==='rc')renderRC();try{localStorage.setItem('reditus.faith.cmode',m)}catch(e){}if(m==='plan')render()}
 document.querySelector('#v-catechism .seg').addEventListener('click',e=>{const b=e.target.closest('button[data-cm]');if(b)mode(b.dataset.cm)});
 $('cplan').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.rcopen&&RC){const[pi,ai]=artOf(+t.dataset.rcopen);rcAt={p:pi,a:ai};mode('rc');renderRC(true);return}
  if(t.id==='cpgo'){const v=$('cpdate').value;if(!/^\d{4}-\d\d-\d\d$/.test(v))return;P={start:v,done:[]};view=0;save();render()}
  else if(t.id==='cpprev'){view=Math.max(1,view-1);render()}else if(t.id==='cpnext'){view=Math.min(DAYS,view+1);render()}
  else if(t.id==='cpdone')toggle(view,!P.done.includes(view));
@@ -1090,7 +1128,7 @@ $('cplan').addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAIL
  r.onSnapshot(sn=>{if(sn.exists){P=clean(sn.data());try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}ref=r;$('cpsync').textContent=SYNC;if(!$('cplan').hidden)render()}
   else if(!sn.metadata.fromCache){ref=r;$('cpsync').textContent=SYNC;if(P.start)save()}},()=>{});
 })();
-try{if(localStorage.getItem('reditus.faith.cmode')==='plan')mode('plan')}catch(e){}
+try{const cm=localStorage.getItem('reditus.faith.cmode');if(cm==='plan'||cm==='rc')mode(cm)}catch(e){}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

@@ -14,6 +14,7 @@ Live version: https://claude.ai/artifact/YFpeHrkaDWjfrTP3dLxPvd
 - **Bible in a Year.** Inside the Bible tab: a 365-day plan with three daily readings (Old Testament, Psalms and Wisdom, New Testament) that covers all 73 books, about 100 verses a day. Pick a start date, mark days read, and tap any reading to open it. In Claude, progress is saved privately to each person's account; elsewhere it stays on the device.
 - **Church Fathers.** Writers from the Didache to Vincent of Lérins, filterable by topic (baptism, Eucharist, Trinity, Church and bishops, Scripture and Tradition, martyrdom). Short excerpts come from public-domain translations; full texts link to New Advent.
 - **Catechism in a Year.** Inside the Catechism tab: all 2,865 paragraphs in 365 days, about eight a day, with the Part and topic for each day. Each day links to the official text online. Progress saves like Bible in a Year.
+- **Roman Catechism.** The complete Catechism of the Council of Trent (1566) to read in the app, by Part and section. Each day of Catechism in a Year also includes a matching Roman Catechism reading in the app, since both catechisms follow the same four parts. Text in `roman-catechism.json`.
 - **Catechism lookup.** Search topics by name or jump to any paragraph (1 to 2865). The Catechism is copyrighted, so links open the text online rather than copying it in.
 
 The calendar is simplified, so rare transfers may differ from the official ordo.
@@ -21,6 +22,7 @@ The calendar is simplified, so rare transfers may differ from the official ordo.
 ### Credits
 
 - Bible text: the Douay-Rheims Bible, Challoner revision (public domain), with Challoner's summaries and notes, from [SupernerdMedia/DouayRheimsBible](https://github.com/SupernerdMedia/DouayRheimsBible) (MIT License).
+- Roman Catechism: the 1923 McHugh and Callan translation (public domain in the U.S.), from [mborders/romanus](https://github.com/mborders/romanus) (MIT License).
 - Church Fathers excerpts: public-domain translations; full texts link to New Advent.
 - Catechism links open the official text online; it is not copied into the app.
 - Saint emblems are original drawings.
